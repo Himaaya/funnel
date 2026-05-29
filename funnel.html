@@ -1,71 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Exact Funnel Match</title>
-
+<title>Funnel Chart</title>
 <style>
 body{
   margin:0;
   background:#e6ebf2;
   font-family:Segoe UI;
 }
-
 .container{
   width:650px;
   margin:20px auto;
   text-align:center;
 }
-
 h2{
   margin:10px 0 20px;
   color:#2d2d2d;
   font-weight:600;
 }
-
 svg{
   overflow:visible;
 }
-
 .line{
   stroke:#555;
   stroke-width:1.4;
 }
-
 .text{
   font-size:14px;
   fill:#333;
 }
 </style>
 </head>
-
 <body>
-
 <div class="container">
   <h2>Funnel chart</h2>
   <svg id="svg" width="650" height="520"></svg>
 </div>
-
 <script>
 const data = [
  {v:216.1, c:["#3b73b9","#8fc2ff","#244a86"]},
  {v:125.8, c:["#d19a3c","#ffd88a","#8a5a00"]},
- {v:105,   c:["#c9482c","#ff7b5c","#7f1d1d"]},  // ✅ UPDATED HERE
+ {v:105,   c:["#c9482c","#ff7b5c","#7f1d1d"]},
  {v:97.3,  c:["#1f6f86","#6fe3ff","#0b3c4a"]},
  {v:45.7,  c:["#d6d9dd","#ffffff","#8b9096"]},
  {v:25.3,  c:["#1c3566","#4f8fff","#020617"]}
 ];
-
 const svg = document.getElementById("svg");
 const defs = document.createElementNS("http://www.w3.org/2000/svg","defs");
 svg.appendChild(defs);
-
 const max = Math.max(...data.map(d=>d.v));
 const cx = 270;
-
 let y = 40;
-
-/* gradient */
 function grad(id,c){
  let g = document.createElementNS("http://www.w3.org/2000/svg","linearGradient");
  g.setAttribute("id",id);
@@ -80,25 +66,17 @@ function grad(id,c){
  `;
  defs.appendChild(g);
 }
-
 data.forEach((d,i)=>{
-
  let topW = (d.v/max)*420;
  let bottomW = (d.v/max)*300;
-
  let h = 48;
-
  let x1 = cx - topW/2;
  let x2 = cx + topW/2;
  let x3 = cx + bottomW/2;
  let x4 = cx - bottomW/2;
-
  let y1 = y;
  let y2 = y + h;
-
  grad("g"+i,d.c);
-
- /* main shape */
  let p = document.createElementNS("http://www.w3.org/2000/svg","path");
  p.setAttribute("d",`
    M ${x1},${y1}
@@ -109,8 +87,6 @@ data.forEach((d,i)=>{
  `);
  p.setAttribute("fill","url(#g"+i+")");
  svg.appendChild(p);
-
- /* top ellipse */
  let e = document.createElementNS("http://www.w3.org/2000/svg","ellipse");
  e.setAttribute("cx",cx);
  e.setAttribute("cy",y1);
@@ -119,7 +95,6 @@ data.forEach((d,i)=>{
  e.setAttribute("fill",d.c[1]);
  svg.appendChild(e);
 
- /* slight shadow */
  let s = document.createElementNS("http://www.w3.org/2000/svg","ellipse");
  s.setAttribute("cx",cx);
  s.setAttribute("cy",y1+2);
@@ -128,8 +103,6 @@ data.forEach((d,i)=>{
  s.setAttribute("fill","black");
  s.setAttribute("opacity","0.07");
  svg.appendChild(s);
-
- /* label line */
  let line = document.createElementNS("http://www.w3.org/2000/svg","line");
  line.setAttribute("x1",x2);
  line.setAttribute("y1",y1+h/2);
@@ -137,19 +110,14 @@ data.forEach((d,i)=>{
  line.setAttribute("y2",y1+h/2);
  line.setAttribute("class","line");
  svg.appendChild(line);
-
- /* value text */
  let t = document.createElementNS("http://www.w3.org/2000/svg","text");
  t.setAttribute("x",570);
  t.setAttribute("y",y1+h/2+5);
  t.setAttribute("class","text");
  t.textContent = d.v;
  svg.appendChild(t);
-
  y += h + 12;
-
 });
 </script>
-
 </body>
 </html>
